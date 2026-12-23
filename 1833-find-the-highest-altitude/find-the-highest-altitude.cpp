@@ -1,0 +1,17 @@
+class Solution {
+public:
+    int largestAltitude(vector<int>& nums) {
+        for(int i=1;i<nums.size();i++){
+            nums[i]=nums[i-1]+nums[i];
+        }
+        sort(nums.begin(),nums.end());
+        int n=nums.size();
+        if(nums[n-1]<0){
+            return 0;
+        }
+        else{
+            return nums[n-1];
+        }
+   
+    }
+};
